@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.15);
+    color: #1e3a8a;
+  }
+
+  /* Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl border shadow-sm;
+    border-color: rgba(226, 232, 240, 0.8);
+  }
+  .card:hover {
+    @apply shadow-md;
+  }
+  .page-title {
+    @apply text-3xl font-extrabold tracking-tight text-slate-900;
+  }
+  .page-subtitle {
+    @apply text-slate-500 mt-1;
+  }
+  .btn-primary {
+    @apply text-white font-semibold py-3 px-6 rounded-xl transition-all;
+    background: #2563eb;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+  }
+  .btn-primary:hover {
+    background: #1d4ed8;
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+  .btn-dark {
+    @apply bg-slate-900 text-white font-semibold py-3 px-6 rounded-xl transition-all;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+  }
+  .btn-dark:hover {
+    @apply bg-slate-800;
+  }
+  .btn-dark:active {
+    transform: scale(0.98);
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fade-in 0.4s ease-out;
+  }
+}

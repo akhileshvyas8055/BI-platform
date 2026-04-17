@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  ANALYST
+  VIEWER
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(VIEWER)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  dashboards   Dashboard[]
+  datasets     Dataset[]
+}
+
+model Dataset {
+  id          Int          @id @default(autoincrement())
+  name        String
+  sourceType  String
+  fileName    String?
+  schemaInfo  Json?
+  uploadedBy  Int
+  createdAt   DateTime     @default(now())
+  user        User         @relation(fields: [uploadedBy], references: [id])
+  rows        DatasetRow[]
+}
+
+model DatasetRow {
+  id        Int      @id @default(autoincrement())
+  datasetId Int
+  rawData   Json
+  createdAt DateTime @default(now())
+  dataset   Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+}
+
+model Dashboard {
+  id          Int               @id @default(autoincrement())
+  name        String
+  description String?
+  createdBy   Int
+  isDefault   Boolean           @default(false)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  user        User              @relation(fields: [createdBy], references: [id])
+  widgets     DashboardWidget[]
+}
+
+model DashboardWidget {
+  id         Int       @id @default(autoincrement())
+  dashboardId Int
+  widgetType String
+  title      String
+  configJson Json
+  positionX  Int       @default(0)
+  positionY  Int       @default(0)
+  width      Int       @default(4)
+  height     Int       @default(2)
+  createdAt  DateTime  @default(now())
+  dashboard  Dashboard @relation(fields: [dashboardId], references: [id], onDelete: Cascade)
+}
+
+model Report {
+  id         Int      @id @default(autoincrement())
+  name       String
+  dashboardId Int?
+  createdBy  Int
+  exportType String
+  createdAt  DateTime @default(now())
+}
+
+model KpiDefinition {
+  id         Int      @id @default(autoincrement())
+  name       String
+  code       String   @unique
+  formulaType String
+  configJson Json
+  createdAt  DateTime @default(now())
+}
+
+model ActivityLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  action    String
+  metadata  Json?
+  createdAt DateTime @default(now())
+}
